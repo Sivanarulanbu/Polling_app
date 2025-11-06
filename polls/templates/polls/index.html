@@ -1,0 +1,32 @@
+{% extends "polls/base.html" %}
+{% block title %}Latest polls — Polls{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1 class="page-title">Latest polls</h1>
+  <p class="lead">Vote and see results </p>
+</section>
+
+<section class="grid-list" aria-live="polite">
+  {% if latest_question_list %}
+    {% for question in latest_question_list %}
+      <article class="card">
+        <div class="card-body">
+          <h2 class="q-title">
+            <a href="{% url 'polls:detail' question.id %}">{{ question.question_text }}</a>
+          </h2>
+          <p class="q-meta">Published: {{ question.pub_date|date:"M j, Y, P" }}</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn" href="{% url 'polls:detail' question.id %}">Open</a>
+          <a class="btn ghost" href="{% url 'polls:results' question.id %}">Results</a>
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <div class="empty">
+      <p>No polls are available right now. Check back soon or add one in the admin.</p>
+      <a class="btn" href="{% url 'admin:index' %}">Go to admin</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

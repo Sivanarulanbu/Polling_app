@@ -1,0 +1,60 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Polls — MySite{% endblock %}</title>
+
+  <!-- Fonts (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+  <meta name="theme-color" content="#0f172a">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="{% url 'polls:index' %}" aria-label="Polls home">
+         <img src="{% static 'polls/images/logo.png' %}" alt="Pollster Logo" class="logo">
+        <span class="brand">Polls</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{% url 'polls:index' %}">Home</a>
+        <a href="{% url 'admin:index' %}">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <small>&copy; {{ now.year }} MySite • Built with Django</small>
+      <div class="footer-links">
+        <a href="{% url 'polls:index' %}">Polls</a>
+        <a href="{% url 'admin:index' %}">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- small progressive enhancement for vote button -->
+  <script>
+  // add a small disable-after-submit to avoid double submits
+  document.addEventListener('submit', function(e){
+    const form = e.target;
+    if (form.matches('.vote-form')){
+      const button = form.querySelector('button[type="submit"]');
+      if (button){
+        button.disabled = true;
+        button.classList.add('btn-busy');
+      }
+    }
+  }, true);
+  </script>
+</body>
+</html>

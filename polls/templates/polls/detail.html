@@ -1,0 +1,38 @@
+{% extends "polls/base.html" %}
+{% block title %}{{ question.question_text }} — Vote{% endblock %}
+{% block content %}
+<article class="detail-card">
+  <header>
+    <h1 class="detail-title">{{ question.question_text }}</h1>
+    <p class="q-meta">Published: {{ question.pub_date|date:"M j, Y, P" }}</p>
+  </header>
+
+  {% if error_message %}
+    <div class="alert" role="alert">{{ error_message }}</div>
+  {% endif %}
+
+  <form class="vote-form" action="{% url 'polls:vote' question.id %}" method="post" aria-labelledby="vote-heading">
+    {% csrf_token %}
+    <fieldset>
+      <legend id="vote-heading" class="sr-only">Choose an option</legend>
+
+      <ul class="choices">
+        {% for choice in question.choices.all %}
+          <li class="choice-item">
+            <label class="choice-label">
+              <input type="radio" name="choice" value="{{ choice.id }}" required>
+              <span class="choice-text">{{ choice.choice_text }}</span>
+            </label>
+          </li>
+        {% endfor %}
+      </ul>
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="submit" class="btn primary">Vote</button>
+      <a class="btn ghost" href="{% url 'polls:results' question.id %}">View results</a>
+      <a class="btn slim" href="{% url 'polls:index' %}">Back</a>
+    </div>
+  </form>
+</article>
+{% endblock %}

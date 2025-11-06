@@ -1,0 +1,29 @@
+{% extends "polls/base.html" %}
+{% block title %}Results — {{ question.question_text }}{% endblock %}
+{% block content %}
+<article class="detail-card">
+  <header>
+    <h1 class="detail-title">Results — {{ question.question_text }}</h1>
+    <p class="q-meta">Published: {{ question.pub_date|date:"M j, Y, P" }}</p>
+  </header>
+
+  <section class="results-list" aria-live="polite">
+    <ul class="choices results">
+      {% for choice in question.choices.all %}
+        <li class="result-row">
+          <div class="result-label">{{ choice.choice_text }}</div>
+          <div class="result-value">
+            <span class="votes">{{ choice.votes }}</span>
+            <div class="bar" aria-hidden="true" style="--v:{{ choice.votes }};"></div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <div class="form-actions">
+    <a class="btn" href="{% url 'polls:detail' question.id %}">Vote again</a>
+    <a class="btn ghost" href="{% url 'polls:index' %}">Back to index</a>
+  </div>
+</article>
+{% endblock %}
